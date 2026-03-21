@@ -1,0 +1,27 @@
+<%= form_with(model: menu) do |form| %>
+  <% if menu.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(menu.errors.count, "error") %> prohibited this menu from being saved:</h2>
+
+      <ul>
+        <% menu.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :meal, style: "display: block" %>
+    <%= form.text_field :meal %>
+  </div>
+
+  <div>
+    <%= form.label :mealdate, style: "display: block" %>
+    <%= form.date_field :mealdate %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
